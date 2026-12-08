@@ -1,0 +1,25 @@
+{
+  "port": 7788,
+  "router": {
+    "host": "192.168.88.1",
+    "port": 22,
+    "user": "root"
+  },
+  "subscriptions": [
+    {
+      "id": "main",
+      "name": "我的机场",
+      "url": "https://example.com/api/v1/client/subscribe?token=REPLACE_ME",
+      "enabled": true
+    }
+  ],
+  "probe": {
+    "batch": 8
+  },
+  "links": ["google", "youtube", "chatgpt", "github"],
+  "sponsorUrl": "",
+  "app": {
+    "startOnBoot": false,
+    "closeAction": "ask"
+  }
+}

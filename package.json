@@ -1,0 +1,70 @@
+{
+  "name": "nodebeacon",
+  "version": "0.1.0",
+  "description": "A desktop panel for PassWall2 nodes — probe real latency, pick the fastest per region, switch in one click. Talks to the router over SSH and installs nothing on it.",
+  "author": "Nodebeacon contributors",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "app": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "passwall2",
+    "openwrt",
+    "proxy",
+    "latency",
+    "dashboard"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ssh2": "^1.17.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.nodebeacon.panel",
+    "productName": "Nodebeacon",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app/**/*",
+      "server.js",
+      "config.js",
+      "index.html",
+      "panel.ico",
+      "app-icon.png",
+      "tray-icon.png",
+      "env-apply.ps1",
+      "node_modules/**/*",
+      "!node_modules/electron/**/*",
+      "!node_modules/cpu-features/**/*"
+    ],
+    "extraResources": [
+      { "from": "env-apply.ps1", "to": "env-apply.ps1" }
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "panel.ico",
+      "artifactName": "Nodebeacon-Setup.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nodebeacon"
+    },
+    "portable": {
+      "artifactName": "Nodebeacon.exe"
+    }
+  }
+}

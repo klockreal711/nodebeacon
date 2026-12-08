@@ -1,0 +1,14 @@
+# 本机私有配置（含订阅 token）
+config.json
+
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 临时文件
+_*.js
+_preview*.png
+_v*.png
+*.log
+.DS_Store
+Thumbs.db
