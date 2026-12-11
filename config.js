@@ -6,8 +6,8 @@
 const fs = require('fs');
 const path = require('path');
 
-// 打包成 exe 后 __dirname 指向只读快照，配置必须落在 exe 同级目录。
-// 桌面应用主进程会注入 NODEBEACON_DATA_DIR，把所有可写数据统一放到 exe 旁边。
+// 打包成 exe 后 __dirname 指向只读快照，且便携版会自解压到临时目录。
+// 桌面应用主进程会注入 NODEBEACON_DATA_DIR（Electron userData），把配置持久放在用户目录。
 function dataDir() {
   if (process.env.NODEBEACON_DATA_DIR) return process.env.NODEBEACON_DATA_DIR;
   if (process.pkg) return path.dirname(process.execPath);
