@@ -1,7 +1,7 @@
 # Nodebeacon
 
 <p align="left">
-  <img src="https://avatars.githubusercontent.com/u/351370544?v=4" alt="创作者头像" width="72" height="72" style="border-radius:50%;object-fit:cover">
+  <img src="creator.jpg" alt="创作者头像" width="72" height="72" style="border-radius:50%;object-fit:cover">
 </p>
 
 **创作者：klockreal711** · [GitHub](https://github.com/klockreal711)
