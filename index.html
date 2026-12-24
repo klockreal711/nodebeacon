@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/x-icon" href="/panel.ico?v=6">
+<link rel="icon" type="image/x-icon" href="/panel.ico?v=7">
 <title>Nodebeacon</title>
 <script>
   // 在样式解析前定主题，避免闪一下白
@@ -471,7 +471,7 @@
   #tutorialBtn{background:var(--accent);border-color:var(--accent);color:#fff}
   #tutorialBtn:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
   .modal.sponsor{width:520px;max-width:94vw;max-height:88vh;overflow-y:auto;padding:24px 26px 20px;position:relative}
-  .modal.sponsor h3{margin:0 38px 8px 0;font-size:18px}
+  .modal.sponsor h3{margin:0 58px 8px 0;font-size:18px}
   .sponsor-lead{font-size:12.5px;color:var(--muted);line-height:1.8;margin:0 0 14px}
   .sponsor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .sponsor-grid figure{margin:0;padding:12px 0 0;border-top:1px solid var(--line);text-align:center}
@@ -481,7 +481,12 @@
   .sponsor-note{font-size:11.5px;color:var(--muted);line-height:1.75;margin:14px 0 0;
     padding-top:12px;border-top:1px solid var(--line)}
   .modal.tutorial{width:1100px;max-width:94vw;max-height:92vh;padding:0;overflow:hidden;display:flex;flex-direction:column}
-  .tut-head{padding:18px 44px 13px 22px;border-bottom:1px solid var(--line)}
+  /* 教程与打赏弹窗面积大，关闭按钮给到明确边界与对比，避免小 × 看不清 */
+  #tutClose,#sponsorClose{top:14px;right:16px;width:38px;height:38px;
+    border:1px solid var(--line-strong);background:var(--surface);color:var(--text);border-radius:7px}
+  #tutClose .ico,#sponsorClose .ico{width:20px;height:20px}
+  #tutClose:hover,#sponsorClose:hover{background:var(--hover);border-color:var(--bad);color:var(--bad)}
+  .tut-head{padding:18px 62px 13px 22px;border-bottom:1px solid var(--line)}
   .tut-head h3{margin:0 0 5px;font-size:18px}
   .tut-head p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.6}
   .tut-body{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:0;flex:1}
@@ -716,7 +721,7 @@
 
 <div class="mask" id="sponsorMask">
   <div class="modal sponsor" role="dialog" aria-modal="true">
-    <button type="button" class="modal-x" id="sponsorClose" data-i18n-aria="tutClose" aria-label="关闭教程"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.6 5.6 8.8 8.8M14.4 5.6l-8.8 8.8"/></svg></button>
+    <button type="button" class="modal-x" id="sponsorClose" data-i18n-aria="sponsorClose" aria-label="关闭支持作者"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.6 5.6 8.8 8.8M14.4 5.6l-8.8 8.8"/></svg></button>
     <h3 data-i18n="sponsorTitle">支持作者</h3>
     <p class="sponsor-lead" data-i18n="sponsorLead">如果这个项目帮你省了时间，可以自愿打赏。二维码只用于收款，不会读取任何设备信息。</p>
     <div class="sponsor-grid">
@@ -803,7 +808,7 @@
       alipay: '支付宝', wechatPay: '微信支付',
       tutTitle: '新手教程 · 分步操作',
       tutSub: '下面每张图片都是假数据演示，不会碰到你的密码、节点地址或真实 IP。',
-      tutClose: '关闭教程', tutPrev: '上一步', tutNext: '下一步', tutDone: '完成'
+      tutClose: '关闭教程', sponsorClose: '关闭支持作者', tutPrev: '上一步', tutNext: '下一步', tutDone: '完成'
     },
     en: {
       appName: 'Nodebeacon', brandSub: 'Test real latency of every node, switch in one click', notTested: 'Not tested', auto: 'Auto 3 min',
@@ -875,7 +880,7 @@
       alipay: 'Alipay', wechatPay: 'WeChat Pay',
       tutTitle: 'Beginner guide · Step by step',
       tutSub: 'Every picture below uses fake demo data. Your password, node links and real IP are never shown.',
-      tutClose: 'Close guide', tutPrev: 'Back', tutNext: 'Next', tutDone: 'Done'
+      tutClose: 'Close guide', sponsorClose: 'Close support', tutPrev: 'Back', tutNext: 'Next', tutDone: 'Done'
     }
   };
   // 反馈邮箱：帮助气泡与设置弹窗底部都会显示
@@ -3273,6 +3278,7 @@
   });
   // ?env=1 直接打开工具窗，方便从说明页或快捷方式跳进来
   if (/[?&]env=1(?:&|$)/.test(location.search)) setTimeout(function () { openEnv(); }, 250);
+  if (/[?&]tutorial=1(?:&|$)/.test(location.search)) setTimeout(function () { openTutorial(); }, 250);
   // 刚打开就要有画像分数，不等节点检测完；没密码也能先做本机环境核验
   setTimeout(function () { loadEnv(false); }, 400);
 

@@ -1,8 +1,8 @@
 {
   "name": "nodebeacon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A desktop panel for PassWall2 nodes — probe real latency, pick the fastest per region, switch in one click. Talks to the router over SSH and installs nothing on it.",
-  "author": "Nodebeacon contributors",
+  "author": "klockreal711",
   "main": "app/main.js",
   "scripts": {
     "start": "node server.js",
